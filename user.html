@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>आफ्नो शौचालय - User Dashboard</title>
+
+  <!-- Leaflet map (free OpenStreetMap maps) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- our css files -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/user.css">
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header>
+    <div>
+      <h2>🚻 आफ्नो शौचालय</h2>
+      <small>Find public toilets in Butwal</small>
+    </div>
+    <div id="headerRight">
+      <span id="welcomeText"></span>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <!-- ================= USER DASHBOARD ================= -->
+  <div class="container">
+
+    <!-- left side: search + list -->
+    <div class="left card">
+      <h2 style="margin-bottom:10px;">Nearby Toilets</h2>
+
+      <input type="text" id="searchBox" placeholder="Search by name or area..." oninput="showToilets()">
+
+      <div class="filters">
+        <select id="typeFilter" onchange="showToilets()">
+          <option value="all">Free + Paid</option>
+          <option value="Free">Free only</option>
+          <option value="Paid">Paid only</option>
+        </select>
+        <select id="sortBy" onchange="sortChanged()">
+          <option value="name">Sort: Name</option>
+          <option value="distance">Sort: Nearest</option>
+          <option value="rating">Sort: Rating</option>
+        </select>
+      </div>
+
+      <div class="check-row">
+        <label><input type="checkbox" id="accessFilter" onchange="showToilets()">Wheelchair accessible</label>
+        <label><input type="checkbox" id="favFilter" onchange="showToilets()">Favorites only</label>
+      </div>
+
+      <button class="full" style="margin-bottom:12px;" onclick="findMyLocation()">📍 Find toilets near me</button>
+
+      <p id="resultCount" class="count-text"></p>
+      <div id="toiletList"></div>
+    </div>
+
+    <!-- right side: map -->
+    <div class="right">
+      <div id="userMap"></div>
+    </div>
+  </div>
+
+  <!-- ================= FEEDBACK POPUP ================= -->
+  <div id="modal" class="hidden">
+    <div class="card">
+      <h3 id="modalTitle" style="margin-bottom:12px;">Feedback</h3>
+
+      <label>Your rating</label>
+      <select id="ratingInput">
+        <option value="0">No rating</option>
+        <option value="5">5 - Excellent</option>
+        <option value="4">4 - Good</option>
+        <option value="3">3 - Okay</option>
+        <option value="2">2 - Bad</option>
+        <option value="1">1 - Very bad</option>
+      </select>
+
+      <label>Report a problem (optional)</label>
+      <textarea id="reportInput" rows="3" placeholder="e.g. No water, door broken, dirty..."></textarea>
+
+      <button onclick="submitFeedback()">Submit</button>
+      <button class="btn-grey" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+
+  <footer>
+    आफ्नो शौचालय &copy; 2026 | Locations shown are approximate.
+  </footer>
+
+  <!-- javascript files (keep this order) -->
+  <script src="js/data.js"></script>
+  <script src="js/user-actions.js"></script>
+  <script src="js/user.js"></script>
+</body>
+</html>

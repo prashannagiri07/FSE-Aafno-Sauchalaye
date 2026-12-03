@@ -1,0 +1,120 @@
+/* =====================================================
+   admin.css - only for admin.html (admin dashboard)
+   ===================================================== */
+
+#adminPage {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 15px;
+}
+
+/* ---------- number boxes at the top ---------- */
+.stats {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.stat-box {
+  flex: 1;
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.stat-box h2 {
+  color: #0f766e;
+  font-size: 30px;
+}
+
+.stat-box p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #555;
+}
+
+/* ---------- form + map ---------- */
+.admin-grid {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.admin-grid > div {
+  flex: 1;
+  min-width: 300px;
+}
+
+.map-side {
+  flex: 1.5;
+}
+
+#adminMap {
+  height: 520px;
+  border-radius: 10px;
+  z-index: 1;
+}
+
+.row-2 {
+  display: flex;
+  gap: 10px;
+}
+
+.tip-text {
+  font-size: 12px;
+  color: #666;
+  margin-top: -6px;
+}
+
+/* ---------- tables ---------- */
+.table-card {
+  margin-top: 15px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: white;
+}
+
+th, td {
+  border-bottom: 1px solid #e2e8f0;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background: #e6f2f0;
+}
+
+.status-open {
+  color: #dc2626;
+  font-weight: bold;
+}
+
+.status-done {
+  color: #16a34a;
+  font-weight: bold;
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 800px) {
+  .stats {
+    flex-wrap: wrap;
+  }
+
+  .stat-box {
+    min-width: 45%;
+  }
+
+  #adminMap {
+    height: 350px;
+  }
+}

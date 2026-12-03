@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>आफ्नो शौचालय - Admin Dashboard</title>
+
+  <!-- Leaflet map (free OpenStreetMap maps) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- our css files -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header>
+    <div>
+      <h2>🚻 आफ्नो शौचालय</h2>
+      <small>Find public toilets in Butwal</small>
+    </div>
+    <div id="headerRight">
+      <span id="welcomeText"></span>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <!-- ================= ADMIN DASHBOARD ================= -->
+  <div id="adminPage">
+    <h2 style="margin-bottom:12px;">Admin Dashboard</h2>
+
+    <!-- numbers -->
+    <div class="stats">
+      <div class="stat-box"><h2 id="statToilets">0</h2><p>Total Toilets</p></div>
+      <div class="stat-box"><h2 id="statUsers">0</h2><p>Registered Users</p></div>
+      <div class="stat-box"><h2 id="statOpen">0</h2><p>Open Reports</p></div>
+      <div class="stat-box"><h2 id="statRating">0</h2><p>Average Rating</p></div>
+    </div>
+
+    <!-- add / edit toilet + map -->
+    <div class="admin-grid">
+      <div class="card">
+        <h3 id="formTitle" style="margin-bottom:10px;">Add New Toilet</h3>
+
+        <label>Toilet Name</label>
+        <input type="text" id="tName" placeholder="e.g. Bus Park Public Toilet">
+
+        <label>Area / Location</label>
+        <input type="text" id="tArea" placeholder="e.g. Buspark">
+
+        <div class="row-2">
+          <div>
+            <label>Latitude</label>
+            <input type="text" id="tLat" placeholder="27.7006">
+          </div>
+          <div>
+            <label>Longitude</label>
+            <input type="text" id="tLng" placeholder="83.4483">
+          </div>
+        </div>
+        <p class="tip-text">Tip: click on the map to fill latitude and longitude.</p>
+
+        <div class="row-2">
+          <div>
+            <label>Type</label>
+            <select id="tType">
+              <option value="Free">Free</option>
+              <option value="Paid">Paid</option>
+            </select>
+          </div>
+          <div>
+            <label>Price (Rs.)</label>
+            <input type="number" id="tPrice" value="0" min="0">
+          </div>
+        </div>
+
+        <label>Opening Hours</label>
+        <input type="text" id="tHours" placeholder="e.g. 6 AM - 8 PM">
+
+        <label>Wheelchair accessible?</label>
+        <select id="tAccess">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </select>
+
+        <div class="error" id="toiletError"></div>
+        <button onclick="saveToilet()" id="saveBtn">Add Toilet</button>
+        <button class="btn-grey" onclick="clearForm()">Clear</button>
+      </div>
+
+      <div class="map-side">
+        <div id="adminMap"></div>
+      </div>
+    </div>
+
+    <!-- toilets table -->
+    <div class="card table-card">
+      <h3 style="margin-bottom:10px;">All Toilets</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Area</th><th>Type</th><th>Hours</th><th>Rating</th><th>Action</th></tr>
+          </thead>
+          <tbody id="toiletTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- reports table -->
+    <div class="card table-card">
+      <h3 style="margin-bottom:10px;">User Reports</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Toilet</th><th>User</th><th>Message</th><th>Status</th><th>Action</th></tr>
+          </thead>
+          <tbody id="reportTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- users table -->
+    <div class="card table-card">
+      <h3 style="margin-bottom:10px;">Registered Users</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Username</th><th>Action</th></tr>
+          </thead>
+          <tbody id="userTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    आफ्नो शौचालय &copy; 2026 | Admin Panel
+  </footer>
+
+  <!-- javascript files (keep this order) -->
+  <script src="js/data.js"></script>
+  <script src="js/admin-tables.js"></script>
+  <script src="js/admin-actions.js"></script>
+</body>
+</html>

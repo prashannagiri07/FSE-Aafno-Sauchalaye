@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>आफ्नो शौचालय - Login</title>
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header>
+    <div>
+      <h2>🚻 आफ्नो शौचालय</h2>
+      <small>Find public toilets in Butwal</small>
+    </div>
+  </header>
+
+  <!-- ================= LOGIN PAGE ================= -->
+  <div id="loginPage">
+    <div class="login-title">
+      <h1>आफ्नो शौचालय</h1>
+      <p>A web platform to locate nearby public toilets across Butwal</p>
+    </div>
+
+    <div class="card">
+      <div class="tabs">
+        <button id="tabLogin" class="active" onclick="showLoginTab()">Login</button>
+        <button id="tabRegister" onclick="showRegisterTab()">Register</button>
+      </div>
+
+      <!-- login form -->
+      <div id="loginForm">
+        <label>Username</label>
+        <input type="text" id="loginUsername" placeholder="Enter username">
+
+        <label>Password</label>
+        <div class="password-box">
+          <input type="password" id="loginPassword" placeholder="Enter password">
+          <button type="button" class="eye-btn" onclick="togglePassword('loginPassword', this)">Show</button>
+        </div>
+
+        <div class="error" id="loginError"></div>
+        <button class="full" onclick="login()">Login</button>
+        <p class="small-note">Admin and users can both login here.</p>
+      </div>
+
+      <!-- register form -->
+      <div id="registerForm" class="hidden">
+        <label>Full Name</label>
+        <input type="text" id="regName" placeholder="Your name">
+
+        <label>Username</label>
+        <input type="text" id="regUsername" placeholder="Choose a username">
+
+        <label>Password</label>
+        <div class="password-box">
+          <input type="password" id="regPassword" placeholder="At least 6 characters">
+          <button type="button" class="eye-btn" onclick="togglePassword('regPassword', this)">Show</button>
+        </div>
+
+        <label>Confirm Password</label>
+        <div class="password-box">
+          <input type="password" id="regConfirmPassword" placeholder="Type the password again">
+          <button type="button" class="eye-btn" onclick="togglePassword('regConfirmPassword', this)">Show</button>
+        </div>
+
+        <div class="error" id="registerError"></div>
+        <button class="full" onclick="register()">Create Account</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    आफ्नो शौचालय &copy; 2026
+  </footer>
+
+  <!-- javascript files (keep this order) -->
+  <script src="js/data.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

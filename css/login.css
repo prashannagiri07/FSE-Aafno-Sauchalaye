@@ -1,0 +1,70 @@
+/* =====================================================
+   login.css - only for index.html (login / register)
+   ===================================================== */
+
+#loginPage {
+  max-width: 400px;
+  margin: 40px auto;
+  padding: 0 15px;
+}
+
+.login-title {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.login-title h1 {
+  color: #0f766e;
+  font-size: 32px;
+}
+
+.login-title p {
+  color: #555;
+  font-size: 14px;
+}
+
+/* Login / Register tab buttons */
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 15px;
+}
+
+.tabs button {
+  background: #e2e8f0;
+  color: #333;
+}
+
+.tabs button.active {
+  background: #0f766e;
+  color: white;
+}
+
+.small-note {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 0;
+}
+
+/* password box with the Show / Hide button inside */
+.password-box {
+  position: relative;
+}
+
+.password-box input {
+  padding-right: 65px;
+}
+
+.eye-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  padding: 5px 10px;
+  font-size: 12px;
+  background: #e2e8f0;
+  color: #333;
+}
+
+.eye-btn:hover {
+  background: #cbd5e1;
+}

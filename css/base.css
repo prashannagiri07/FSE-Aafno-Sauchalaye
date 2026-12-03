@@ -1,0 +1,129 @@
+/* =====================================================
+   base.css - styles used on ALL pages
+   ===================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f1f5f4;
+  color: #222;
+}
+
+h1, h2, h3 {
+  margin: 0;
+}
+
+/* ---------- buttons ---------- */
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 14px;
+  background: #0f766e;
+  color: white;
+}
+
+button:hover {
+  background: #115e59;
+}
+
+.btn-red {
+  background: #dc2626;
+}
+
+.btn-red:hover {
+  background: #b91c1c;
+}
+
+.btn-grey {
+  background: #64748b;
+}
+
+.btn-grey:hover {
+  background: #475569;
+}
+
+.btn-small {
+  padding: 5px 8px;
+  font-size: 12px;
+}
+
+.full {
+  width: 100%;
+}
+
+/* ---------- form inputs ---------- */
+input, select, textarea {
+  width: 100%;
+  padding: 9px;
+  margin-top: 4px;
+  margin-bottom: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+label {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.error {
+  color: #dc2626;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+/* ---------- small helpers ---------- */
+.hidden {
+  display: none;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+/* ---------- header ---------- */
+header {
+  background: #0f766e;
+  color: white;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header small {
+  display: block;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+#headerRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+#headerRight button {
+  background: white;
+  color: #0f766e;
+}
+
+/* ---------- footer ---------- */
+footer {
+  text-align: center;
+  font-size: 12px;
+  color: #666;
+  padding: 15px;
+}
