@@ -1,40 +1,50 @@
-# GoCab - Taxi Booking System
+# आफ्नो शौचालय
 
-A desktop app to book taxis, made with **Python, Tkinter and MySQL**.
+A web app that helps people find public toilets in Butwal.
 
-## Who can do what
-- **Customer:** book a ride, pay by Cash or Online, see own rides
-- **Driver:** accept ride requests, finish trips, confirm cash
-- **Admin:** manage users, bookings and payments
+## Features
+
+**User**
+- Register and login
+- See toilets on a map
+- Search and filter (free / paid / wheelchair accessible)
+- Find toilets near me
+- Get directions
+- Save favorite toilets
+- Rate a toilet or report a problem after using it
+
+**Admin**
+- Add, edit and delete toilets
+- See user feedback and mark problems as resolved
+- Remove users
+
+## Built with
+
+- HTML, CSS and JavaScript
+- Leaflet (free OpenStreetMap maps)
 
 ## How to run
-1. Put all the `.py` files in one folder.
-2. Set your MySQL user and password in `database.py`.
-3. Start MySQL, then install the package:
-   ```
-   python -m pip install mysql-connector-python
-   ```
-4. Run:
-   ```
-   python payment.py
-   ```
 
-The database and tables are created automatically.
-Admin login is set in `login.py` (`ADMIN` settings).
+1. Open the project folder in VS Code.
+2. Right-click `index.html` and choose **Open with Live Server** (or just open it in your browser).
+3. Internet is needed for the map.
 
-## Files
-| File | Purpose |
-|---|---|
-| `payment.py` | Start here (adds Cash / Online payment) |
-| `login.py` | Login and sign-up |
-| `database.py` | MySQL connection |
-| `dashboard_data.py` | All database queries |
-| `ui_common.py` | Shared screen layout |
-| `customer_dashboard.py` | Customer screens |
-| `driver_dashboard.py` | Driver screens |
-| `admin_dashboard.py` | Admin screens |
-| `main.py` | Starts the app without payments |
+## Admin login
+
+- Username: `admin`
+- Password: `ADMIN`
+
+## Folders
+
+```
+index.html   login and register page
+user.html    user dashboard
+admin.html   admin dashboard
+css/         styles
+js/          code
+```
 
 ## Note
-Online payment is a demo. No real money is used.
+
+All data is saved in the browser (localStorage), so each browser keeps its own users and feedback.
 
